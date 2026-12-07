@@ -114,8 +114,8 @@ function updateStats(){
     var el=document.getElementById('stat-'+gi); if(el) el.textContent="可达 "+ok+"/"+g.sites.length+(cnt?" · 平均 "+Math.round(sum/cnt)+"ms":"");
   });
 }
-function testGroup(gi,btn){ if(btn){btn.classList.add("testing"); setTimeout(function(){btn.classList.remove("testing")},6000);} GROUPS[gi].sites.forEach(function(_,si){ testSite(gi,si); }); }
-function testAll(){ var b=document.getElementById('retest'); b.classList.add("testing"); b.disabled=true; setTimeout(function(){b.classList.remove("testing"); b.disabled=false;},8000); GROUPS.forEach(function(_,gi){ testGroup(gi); }); }
+async function testGroup(gi,btn){ if(btn){btn.classList.add("testing");} await Promise.all(GROUPS[gi].sites.map(function(_,si){ return testSite(gi,si); })); if(btn){btn.classList.remove("testing");} }
+async function testAll(){ var b=document.getElementById('retest'); b.classList.add("testing"); b.disabled=true; for(var gi=0; gi<GROUPS.length; gi++){ await testGroup(gi); } b.classList.remove("testing"); b.disabled=false; }
 render(); testAll();
 </script>
 </body>
