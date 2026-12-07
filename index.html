@@ -118,11 +118,14 @@ function updateCard(gi,si){
 }
 function updateStats(gi){
   var g=GROUPS[gi];
-  var allDone=g.sites.every(function(s,si){ return !s[1] || (state[gi+"-"+si]&&state[gi+"-"+si].done); });
-  if(!allDone) return;
-  var ok=0,sum=0,cnt=0;
-  g.sites.forEach(function(s,si){ var st=state[gi+"-"+si]; if(st&&st.done&&st.ms!==null){ok++;sum+=st.ms;cnt++;} });
-  var el=document.getElementById('stat-'+gi); if(el) el.textContent="可达 "+ok+"/"+g.sites.length+(cnt?" · 平均 "+Math.round(sum/cnt)+"ms":"");
+  var doneN=0,ok=0,sum=0,cnt=0;
+  g.sites.forEach(function(s,si){
+    if(!s[1]){ doneN++; return; }
+    var st=state[gi+"-"+si];
+    if(st&&st.done){ doneN++; if(st.ms!==null){ok++;sum+=st.ms;cnt++;} }
+  });
+  var el=document.getElementById('stat-'+gi); if(!el) return;
+  el.textContent=doneN?("可达 "+ok+"/"+doneN+(cnt?" · 平均 "+Math.round(sum/cnt)+"ms":"")):"";
 }
 async function testGroup(gi,btn){ var _el=document.getElementById("stat-"+gi); if(_el) _el.textContent=""; if(btn){btn.classList.add("testing");} await Promise.all(GROUPS[gi].sites.map(function(_,si){ return testSite(gi,si); })); if(btn){btn.classList.remove("testing");} }
 async function testAll(){ var b=document.getElementById('retest'); b.classList.add("testing"); b.disabled=true; for(var gi=0; gi<GROUPS.length; gi++){ await testGroup(gi); } b.classList.remove("testing"); b.disabled=false; }
