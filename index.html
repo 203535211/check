@@ -29,12 +29,12 @@ section{margin-top:26px}
 .left{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
 .ico{width:34px;height:34px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid #eef0f2;flex:none;padding:3px}
 .ico-letter{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;padding:0;border:none}
-.name{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dots{margin-top:5px;font-size:9px;letter-spacing:3px;color:#d1d5db;white-space:nowrap;overflow:hidden}
+.name{font-size:14.5px;font-weight:600;white-space:nowrap}
+.dots{margin-top:5px;font-size:9px;letter-spacing:3px;color:#d1d5db;white-space:nowrap}
 .ms{font-size:16px;font-weight:700;color:#16a34a;white-space:nowrap;flex:none;margin-left:6px}
 footer{margin-top:30px;font-size:12.5px;color:#6b7280;text-align:center}
 @media (max-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:768px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:11px}.name{font-size:13.5px}.ms{font-size:14.5px}h1{font-size:22px}}
+@media (max-width:768px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px 11px}.left{gap:8px}.ico{width:30px;height:30px}.name{font-size:13px}.ms{font-size:13.5px}.dots{font-size:7.5px;letter-spacing:1.2px}h1{font-size:22px}}
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@ document.getElementById('mainSpin').innerHTML=SVG;
 var COLORS=["#6366f1","#ef4444","#f59e0b","#10b981","#3b82f6","#ec4899","#8b5cf6","#14b8a6","#f97316","#64748b"];
 var GROUPS=[
  {flag:"⭐",name:"我的站点",sites:[
-  ["无名导航站","www.52wa.top"],["网络面板","net.52wa.top"],["无名网盘","wp.52wa.top"],["我的音乐","music.52wa.top"],["云朵TV","tv.52wa.top"],["爱云图床","tg.52wa.top"],["API","api.52wa.top"],["Komari","tz.52wa.top"],["在线笔记","zxbj.52wa.top"],["青龙面板","jd.52wa.top"],["在线抠图","www.52wa.top","/koutu.html"],["我的探针","tz1.52wa.top"]]},
+  ["无名导航站","www.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["网络面板","net.52wa.top","https://net.52wa.top/icon.png"],["无名网盘","wp.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["我的音乐","music.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["云朵TV","tv.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["爱云图床","tg.52wa.top","https://tg.52wa.top/logo.png"],["API","api.52wa.top","https://api.52wa.top/favicon.ico"],["Komari","tz.52wa.top","https://tz.52wa.top/favicon.ico"],["在线笔记","zxbj.52wa.top","https://zxbj.52wa.top/favicon.ico"],["青龙面板","jd.52wa.top","https://qn.whyour.cn/favicon.svg"],["在线抠图","www.52wa.top","/koutu.html","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMnB4IiBoZWlnaHQ9IjMycHgiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZyBzdHJva2U9IiIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9Im5vbmUiPjxwYXRoIGQ9Ik0xNTcuNjY2NjY3IDMxLjUzMzMzMzVDMTQwLjI1MTI4OCAzMS41MzMzMzM1IDEyNi4xMzMzMzMgNDUuNjUxMjg3NyAxMjYuMTMzMzMzIDYzLjA2NjY2NjVMMTI2LjEzMzMzMyAxNTcuNjY2NjY3QzEyNi4xMzMzMzMgMTc1LjA4MjA0NiAxNDAuMjUxMjg3IDE4OS4yIDE1Ny42NjY2NjcgMTg5LjJMMzE1LjMzMzMzMyAxODkuMkMzMzIuNzQ4NzEzIDE4OS4yIDM0Ni44NjY2NjcgMTc1LjA4MjA0NiAzNDYuODY2NjY3IDYzLjA2NjY2NjVMMzQ2Ljg2NjY2NyAzMS41MzMzMzM1QzM0Ni44NjY2NjcgNDUuNjUxMjg3NyAzMzIuNzQ4NzEyIDMxLjUzMzMzMzUgMzE1LjMzMzMzMyAzMS41MzMzMzM1TDE1Ny42NjY2NjcgMzEuNTMzMzMzNVoiIGZpbGw9IiMwMDlBNjEiLz48cGF0aCBkPSJNMzEuNTMzMzMzNSAyODMuOEwzMS41MzMzMzM1IDQyNS43QzMxLjUzMzMzMzUgNDM0LjQwNzY4OSAzOC41OTIzMTA1IDQ0MS40NjY2NjcgNDcuMyA0NDEuNDY2NjY3TDQyNS43IDQ0MS40NjY2NjdDNDMyLjQwNzY4OSA0NDEuNDY2NjY3IDQ0MS40NjY2NjcgNDM0LjQwNzY4OSA0NDEuNDY2NjY3IDQyNS43TDQ0MS40NjY2NjcgMjgzLjhDNDQxLjQ2NjY2NyAyNzUuMDkyMzExIDQzNC40MDc2ODkgMjY4LjAzMzMzMyA0MjUuNyAyNjguMDMzMzMzTDQ3LjMgMjY4LjAzMzMzM0MzOC41OTIzMTA1IDI2OC4wMzMzMzMgMzEuNTMzMzMzNSAyNzUuMDkyMzExIDMxLjUzMzMzMzUgMjgzLjhaIiBmaWxsPSIjMDA5QTYxIi8+PHBhdGggZD0iTTMxLjUzMzMzMzUgMTI2LjEzMzMzM0MzMS41MzMzMzM1IDEyMS45NTE3NTMgMzMuMTk0NDU5NSAxMTcuOTQxNDQgMzYuMTUxMjgzIDExNC45ODQ2MTZDMzkuMTA4MTA2NiAxMTEuOTI3NzkzIDQzLjExODQyIDExMC4zNjY2NjcgNDcuMyAxMTAuMzY2NjY3TDQyNS43IDExMC4zNjY2NjdDNDMyLjg4MTU4IDExMC4zNjY2NjcgNDQzLjg5MTg5MyAxMTEuOTI3NzkzIDQ0Ni44NDg3MTcgMTE0Ljk4NDYxNkM0NDkuODA1NTQxIDExNy45NTE3NTMgNDUxLjQ2NjY2NyAxMjEuOTUxNzUzIDQ1MS40NjY2NjcgMTI2LjEzMzMzM0w0NTEuNDY2NjY3IDIzNi41QzQ1MS40NjY2NjcgMjQ1LjIwNzY4OSA0NDQuNDA3Njg5IDI1Mi4yNjY2NjcgNDM1LjcgMjUyLjI2NjY2N0w0Ny4zIDI1Mi4yNjY2NjdDMzguNTkyMzEwNSAyNTIuMjY2NjY3IDMxLjUzMzMzMzUgMjQ1LjIwNzY4OSAzMS41MzMzMzM1IDIzNi41TDMxLjUzMzMzMzUgMTI2LjEzMzMzM1oiIGZpbGw9IiNGRkFBNDQiLz48L2c+PC9zdmc+"],["我的探针","tz1.52wa.top","https://tz.52wa.top/favicon.ico"]]},
  {flag:"🇨🇳",name:"中国",sites:[
   ["DeepSeek","deepseek.com"],["抖音","douyin.com"],["哔哩哔哩","bilibili.com"],["京东","jd.com"],["腾讯QQ","qq.com"],["微信","weixin.qq.com"],["飞书","feishu.cn"],["小红书","xiaohongshu.com"],["百度","baidu.com"],["新浪微博","weibo.com"],["淘宝","taobao.com"],["小米","mi.com"]]},
  {flag:"🇯🇵",name:"日本",sites:[
@@ -78,7 +78,7 @@ function render(){
       var dots=""; for(var k=0;k<8;k++){ var d=st.dots[k]; dots+='<span style="color:'+(d===undefined?"#e5e7eb":colorFor(d))+'">●</span>'; }
       var txt=!s[1]?"—":(st.done?(st.ms===null?"超时":st.ms+"ms"):"···");
       var cls=st.ms===null&&st.done?"color:#9ca3af":"color:"+colorFor(st.ms);
-      var icon=s[1]?'<img class="ico" alt="" loading="lazy" src="https://www.google.com/s2/favicons?domain='+s[1]+'&sz=64">':'<span class="ico ico-letter" style="background:'+COLORS[(gi*3+si)%COLORS.length]+'">'+s[0].charAt(0)+'</span>';
+      var icon=s[3]?'<img class="ico" alt="" loading="lazy" src="'+s[3]+'">':(s[1]?'<img class="ico" alt="" loading="lazy" src="https://www.google.com/s2/favicons?domain='+s[1]+'&sz=64">':'<span class="ico ico-letter" style="background:'+COLORS[(gi*3+si)%COLORS.length]+'">'+s[0].charAt(0)+'</span>');
       return '<div class="card"><div class="left">'+icon+'<div><div class="name">'+s[0]+'</div><div class="dots">'+dots+'</div></div></div><div class="ms" style="'+cls+'">'+txt+'</div></div>';
     }).join('');
     return '<section><div class="g-head"><div class="g-title">'+g.flag+" "+g.name+'<span class="g-stat" id="stat-'+gi+'"></span></div><button class="g-btn" onclick="testGroup('+gi+',this)"><span class="spin">'+SVG+'</span>刷新</button></div><div class="grid">'+cards+'</div></section>';
@@ -97,7 +97,7 @@ async function testSite(gi,si){
   var s=GROUPS[gi].sites[si]; if(!s[1]) return;
   var id=gi+"-"+si, vals=[];
   state[id]={dots:[],ms:null,done:false};
-  var url="https://"+s[1]+(s[2]?s[2]:"/favicon.ico");
+  var url="https://"+s[1]+((s[2]&&s[2].charAt(0)==="/")?s[2]:"/favicon.ico");
   for(var r=0;r<4;r++){
     var v=await probe(url); if(v!==null) vals.push(v);
     state[id].dots.push(v,v); state[id].ms=median(vals); render();
