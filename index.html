@@ -2,134 +2,161 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>网络连通性测试</title>
 <style>
-*{box-sizing:border-box}html,body{overflow-x:clip}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f7;color:#1f2937}
-.wrap{max-width:1150px;margin:0 auto;padding:24px 16px 40px}
-h1{font-size:27px;margin:4px 0 6px;font-weight:800}
-.sub{color:#6b7280;font-size:13.5px;line-height:1.6;margin-bottom:16px}
-.bar{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px}
-.btn{border:1px solid #d1d5db;background:#fff;border-radius:10px;padding:7px 16px;font-size:14px;cursor:pointer;color:#111;display:inline-flex;align-items:center;gap:7px}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f3f4f6;color:#111827}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 16px 40px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:#6b7280;font-size:14px;margin:0 0 20px;line-height:1.6}
+.bar{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #d1d5db;border-radius:9px;padding:8px 16px;font-size:14px;cursor:pointer;color:#111827}
 .btn:disabled{opacity:.6;cursor:default}
-.legend{font-size:13px;color:#4b5563;display:flex;gap:14px}
-.lg{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
-.spin{display:inline-flex;flex:0 0 auto}
-.spin svg{display:block}
-.testing .spin{animation:rot 1s linear infinite;transform-origin:50% 50%}
+.spin-ico{width:14px;height:14px;flex:none}
+.testing .spin-ico{animation:rot 0.9s linear infinite;transform-origin:50% 50%}
 @keyframes rot{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.testing .spin{animation:none}}
-section{margin-top:26px}
-.g-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.g-title{font-size:19px;font-weight:800}
-.g-stat{color:#6b7280;font-size:13px;font-weight:400;margin-left:8px}
-.g-btn{border:1px solid #d1d5db;background:#fff;border-radius:9px;padding:5px 12px;font-size:13px;cursor:pointer;color:#111;display:inline-flex;align-items:center;gap:6px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.legend{margin-left:auto;display:flex;gap:16px;font-size:13px;color:#4b5563;flex-wrap:wrap}
+.legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.ghead{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.ghead .flag{font-size:22px}
+.ghead h2{font-size:19px;margin:0}
+.ghead .stat{color:#6b7280;font-size:13px}
+.ghead .stat b{color:#374151}
+.ghead .btn{margin-left:auto;padding:6px 12px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center;min-height:64px;min-width:0}
 .top{display:flex;align-items:center;gap:10px;min-width:0}
 .top .name{flex:1;min-width:0}
-.left{display:flex;align-items:center;gap:10px;min-width:0;overflow:hidden}
-.ico{width:34px;height:34px;border-radius:9px;object-fit:contain;background:#fff;border:1px solid #eef0f2;flex:none;padding:3px}
-.ico-letter{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;padding:0;border:none}
+.ico{width:34px;height:34px;border-radius:9px;object-fit:contain;background:#f9fafb;border:1px solid #f3f4f6;flex:none}
+.ico-letter{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px}
 .name{font-size:14.5px;font-weight:600;white-space:nowrap}
-.dots{margin-top:7px;margin-left:44px;font-size:9px;letter-spacing:3px;color:#d1d5db;white-space:nowrap}
-.ms{font-size:16px;font-weight:700;color:#16a34a;white-space:nowrap;flex:none;margin-left:6px}
-footer{margin-top:30px;font-size:12.5px;color:#6b7280;text-align:center}
-@media (max-width:1024px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:768px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:10px 11px}.left{gap:8px}.ico{width:30px;height:30px}.name{font-size:13px}.ms{font-size:13.5px}.dots{font-size:8px;letter-spacing:2px;margin-left:38px}h1{font-size:22px}}
+.ms{font-size:14.5px;font-weight:700;color:#9ca3af;margin-left:6px;white-space:nowrap}
+.dots{margin-top:7px;margin-left:44px;font-size:9px;letter-spacing:3px;color:#e5e7eb;white-space:nowrap;line-height:1}
+footer{color:#9ca3af;font-size:12.5px;text-align:center;margin-top:36px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wrap{padding:20px 10px 32px}
+ h1{font-size:22px}
+ .card{padding:11px;min-height:60px}
+ .top{gap:8px}
+ .ico{width:30px;height:30px;border-radius:8px}
+ .name{font-size:13px}
+ .ms{font-size:13.5px;margin-left:4px}
+ .dots{font-size:8px;letter-spacing:2px;margin-left:38px}
+ .legend{margin-left:0;gap:10px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>网络连通性测试</h1>
-<div class="sub">一键测试当前网络到全球各大知名网站的实时连通性与延迟数据。用来判断分流规则是否生效、线路是否通畅。</div>
-<div class="bar">
-  <button class="btn" id="retest" onclick="testAll()"><span class="spin" id="mainSpin"></span>重新测试</button>
-  <div class="legend">
-    <span><span class="lg" style="background:#16a34a"></span>优</span>
-    <span><span class="lg" style="background:#4ade80"></span>良</span>
-    <span><span class="lg" style="background:#f59e0b"></span>慢</span>
-    <span><span class="lg" style="background:#d1d5db"></span>超时</span>
+  <h1>网络连通性测试</h1>
+  <p class="sub">一键测试当前网络到全球各大知名网站的实时连通性与延迟数据。用来判断分流规则是否生效、线路是否通畅</p>
+  <div class="bar">
+    <button class="btn" id="retest" onclick="testAll()"><svg class="spin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg><span id="retestLabel">重新测试</span></button>
+    <div class="legend">
+      <span><i style="background:#1b8a2d"></i>优</span>
+      <span><i style="background:#6fcf7c"></i>良</span>
+      <span><i style="background:#f0c040"></i>慢</span>
+      <span><i style="background:#d1d5db"></i>超时</span>
+    </div>
   </div>
-</div>
-<div id="groups"></div>
-<footer>© 2026 爱云网络科技</footer>
+  <div id="groups"></div>
+  <footer>© 2026 爱云网络科技</footer>
 </div>
 <script>
-var SVG='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg>';
-document.getElementById('mainSpin').innerHTML=SVG;
-var COLORS=["#6366f1","#ef4444","#f59e0b","#10b981","#3b82f6","#ec4899","#8b5cf6","#14b8a6","#f97316","#64748b"];
-var GROUPS=[
- {flag:"⭐",name:"我的站点",sites:[
-  ["无名导航站","www.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["网络面板","net.52wa.top","https://net.52wa.top/icon.png"],["无名网盘","wp.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["我的音乐","music.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["云朵TV","tv.52wa.top","https://www.52wa.top/images/icon/favicon.ico"],["爱云图床","tg.52wa.top","https://tg.52wa.top/logo.png"],["API","api.52wa.top","https://api.52wa.top/favicon.ico"],["Komari","tz.52wa.top","https://tz.52wa.top/favicon.ico"],["在线笔记","zxbj.52wa.top","https://zxbj.52wa.top/favicon.ico"],["青龙面板","jd.52wa.top","https://qn.whyour.cn/favicon.svg"],["在线抠图","www.52wa.top","/koutu.html","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMnB4IiBoZWlnaHQ9IjMycHgiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZyBzdHJva2U9IiIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9Im5vbmUiPjxwYXRoIGQ9Ik0xNTcuNjY2NjY3IDMxLjUzMzMzMzVDMTQwLjI1MTI4OCAzMS41MzMzMzM1IDEyNi4xMzMzMzMgNDUuNjUxMjg3NyAxMjYuMTMzMzMzIDYzLjA2NjY2NjVMMTI2LjEzMzMzMyAxNTcuNjY2NjY3QzEyNi4xMzMzMzMgMTc1LjA4MjA0NiAxNDAuMjUxMjg3IDE4OS4yIDE1Ny42NjY2NjcgMTg5LjJMMzE1LjMzMzMzMyAxODkuMkMzMzIuNzQ4NzEzIDE4OS4yIDM0Ni44NjY2NjcgMTc1LjA4MjA0NiAzNDYuODY2NjY3IDYzLjA2NjY2NjVMMzQ2Ljg2NjY2NyAzMS41MzMzMzM1QzM0Ni44NjY2NjcgNDUuNjUxMjg3NyAzMzIuNzQ4NzEyIDMxLjUzMzMzMzUgMzE1LjMzMzMzMyAzMS41MzMzMzM1TDE1Ny42NjY2NjcgMzEuNTMzMzMzNVoiIGZpbGw9IiMwMDlBNjEiLz48cGF0aCBkPSJNMzEuNTMzMzMzNSAyODMuOEwzMS41MzMzMzM1IDQyNS43QzMxLjUzMzMzMzUgNDM0LjQwNzY4OSAzOC41OTIzMTA1IDQ0MS40NjY2NjcgNDcuMyA0NDEuNDY2NjY3TDQyNS43IDQ0MS40NjY2NjdDNDMyLjQwNzY4OSA0NDEuNDY2NjY3IDQ0MS40NjY2NjcgNDM0LjQwNzY4OSA0NDEuNDY2NjY3IDQyNS43TDQ0MS40NjY2NjcgMjgzLjhDNDQxLjQ2NjY2NyAyNzUuMDkyMzExIDQzNC40MDc2ODkgMjY4LjAzMzMzMyA0MjUuNyAyNjguMDMzMzMzTDQ3LjMgMjY4LjAzMzMzM0MzOC41OTIzMTA1IDI2OC4wMzMzMzMgMzEuNTMzMzMzNSAyNzUuMDkyMzExIDMxLjUzMzMzMzUgMjgzLjhaIiBmaWxsPSIjMDA5QTYxIi8+PHBhdGggZD0iTTMxLjUzMzMzMzUgMTI2LjEzMzMzM0MzMS41MzMzMzM1IDEyMS45NTE3NTMgMzMuMTk0NDU5NSAxMTcuOTQxNDQgMzYuMTUxMjgzIDExNC45ODQ2MTZDMzkuMTA4MTA2NiAxMTEuOTI3NzkzIDQzLjExODQyIDExMC4zNjY2NjcgNDcuMyAxMTAuMzY2NjY3TDQyNS43IDExMC4zNjY2NjdDNDMyLjg4MTU4IDExMC4zNjY2NjcgNDQzLjg5MTg5MyAxMTEuOTI3NzkzIDQ0Ni44NDg3MTcgMTE0Ljk4NDYxNkM0NDkuODA1NTQxIDExNy45NTE3NTMgNDUxLjQ2NjY2NyAxMjEuOTUxNzUzIDQ1MS40NjY2NjcgMTI2LjEzMzMzM0w0NTEuNDY2NjY3IDIzNi41QzQ1MS40NjY2NjcgMjQ1LjIwNzY4OSA0NDQuNDA3Njg5IDI1Mi4yNjY2NjcgNDM1LjcgMjUyLjI2NjY2N0w0Ny4zIDI1Mi4yNjY2NjdDMzguNTkyMzEwNSAyNTIuMjY2NjY3IDMxLjUzMzMzMzUgMjQ1LjIwNzY4OSAzMS41MzMzMzM1IDIzNi41TDMxLjUzMzMzMzUgMTI2LjEzMzMzM1oiIGZpbGw9IiNGRkFBNDQiLz48L2c+PC9zdmc+"],["我的探针","tz1.52wa.top","https://tz.52wa.top/favicon.ico"]]},
- {flag:"🇨🇳",name:"中国",sites:[
-  ["DeepSeek","deepseek.com"],["抖音","douyin.com"],["哔哩哔哩","bilibili.com"],["京东","jd.com"],["腾讯QQ","qq.com"],["微信","weixin.qq.com"],["飞书","feishu.cn"],["小红书","xiaohongshu.com"],["百度","baidu.com"],["新浪微博","weibo.com"],["淘宝","taobao.com"],["小米","mi.com"]]},
- {flag:"🇯🇵",name:"日本",sites:[
-  ["Sony","sony.com"],["任天堂","nintendo.com"],["Yahoo! JP","yahoo.co.jp"],["LINE","line.me"],["软银","softbank.jp"],["PixTV",""],["Rakuten","rakuten.co.jp"],["Crunchyroll","crunchyroll.com"]]},
- {flag:"🇺🇸",name:"美国",sites:[
-  ["Apple","apple.com"],["Google","google.com"],["YouTube","youtube.com"],["GitHub","github.com"],["ChatGPT","chatgpt.com"],["Claude","claude.ai"],["AI Studio","aistudio.google.com"],["Grok","grok.com"],["Instagram","instagram.com"],["Facebook","facebook.com"],["WhatsApp","whatsapp.com"],["Discord","discord.com"],["X","x.com"],["Reddit","reddit.com"],["Amazon","amazon.com"],["PayPal","paypal.com"],["Cloudflare","cloudflare.com"],["Bing","bing.com"],["Steam","steampowered.com"],["Xbox","xbox.com"],["Netflix","netflix.com"],["Disney+","disneyplus.com"],["Zoom","zoom.us"],["Twitch","twitch.tv"]]},
- {flag:"🌍",name:"全球",sites:[
-  ["TikTok","tiktok.com"],["Spotify","spotify.com"],["npm","npmjs.com"],["jsDelivr","jsdelivr.com"],["PixPix",""],["DeepL","deepl.com"],["BBC","bbc.com"],["Noon","noon.com"],["Shopee","shopee.com"],["Booking","booking.com"],["Wikipedia","wikipedia.org"],["Naver","naver.com"],["Mistral AI","mistral.ai"],["Takealot","takealot.com"],["Yandex","yandex.com"],["MercadoLibre","mercadolibre.com"]]}
-];
-var state={};
-function colorFor(ms){ if(ms===null||ms===undefined) return "#d1d5db"; if(ms<150) return "#16a34a"; if(ms<300) return "#4ade80"; return "#f59e0b"; }
+var GROUPS = [{"flag": "🇨🇳", "name": "我的站点", "sites": [{"name": "无名导航站", "url": "https://www.52wa.top/favicon.ico", "icon": "https://www.52wa.top/images/icon/favicon.ico"}, {"name": "网络面板", "url": "https://net.52wa.top/favicon.ico", "icon": "https://net.52wa.top/icon.png"}, {"name": "无名网盘", "url": "https://wp.52wa.top/favicon.ico", "icon": "https://www.52wa.top/images/icon/favicon.ico"}, {"name": "我的音乐", "url": "https://music.52wa.top/favicon.ico", "icon": "https://www.52wa.top/images/icon/favicon.ico"}, {"name": "云朵TV", "url": "https://tv.52wa.top/favicon.ico", "icon": "https://www.52wa.top/images/icon/favicon.ico"}, {"name": "爱云图床", "url": "https://tg.52wa.top/favicon.ico", "icon": "https://tg.52wa.top/logo.png"}, {"name": "API", "url": "https://api.52wa.top/favicon.ico", "icon": "https://api.52wa.top/favicon.ico"}, {"name": "Komari", "url": "https://tz.52wa.top/favicon.ico", "icon": "https://tz.52wa.top/favicon.ico"}, {"name": "在线笔记", "url": "https://zxbj.52wa.top/favicon.ico", "icon": "https://zxbj.52wa.top/favicon.ico"}, {"name": "青龙面板", "url": "https://jd.52wa.top/favicon.ico", "icon": "https://qn.whyour.cn/favicon.svg"}, {"name": "在线抠图", "url": "https://www.52wa.top/favicon.ico", "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMnB4IiBoZWlnaHQ9IjMycHgiIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZyBzdHJva2U9IiIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9Im5vbmUiPjxwYXRoIGQ9Ik0xNTcuNjY2NjY3IDMxLjUzMzMzMzVDMTQwLjI1MTI4OCAzMS41MzMzMzM1IDEyNi4xMzMzMzMgNDUuNjUxMjg3NyAxMjYuMTMzMzMzIDYzLjA2NjY2NjVMMTI2LjEzMzMzMyAxNTcuNjY2NjY3QzEyNi4xMzMzMzMgMTc1LjA4MjA0NiAxNDAuMjUxMjg3IDE4OS4yIDE1Ny42NjY2NjcgMTg5LjJMMzE1LjMzMzMzMyAxODkuMkMzMzIuNzQ4NzEzIDE4OS4yIDM0Ni44NjY2NjcgMTc1LjA4MjA0NiAzNDYuODY2NjY3IDYzLjA2NjY2NjVMMzQ2Ljg2NjY2NyAzMS41MzMzMzM1QzM0Ni44NjY2NjcgNDUuNjUxMjg3NyAzMzIuNzQ4NzEyIDMxLjUzMzMzMzUgMzE1LjMzMzMzMyAzMS41MzMzMzM1TDE1Ny42NjY2NjcgMzEuNTMzMzMzNVoiIGZpbGw9IiMwMDlBNjEiLz48cGF0aCBkPSJNMzEuNTMzMzMzNSAyODMuOEwzMS41MzMzMzM1IDQyNS43QzMxLjUzMzMzMzUgNDM0LjQwNzY4OSAzOC41OTIzMTA1IDQ0MS40NjY2NjcgNDcuMyA0NDEuNDY2NjY3TDQyNS43IDQ0MS40NjY2NjdDNDMyLjQwNzY4OSA0NDEuNDY2NjY3IDQ0MS40NjY2NjcgNDM0LjQwNzY4OSA0NDEuNDY2NjY3IDQyNS43TDQ0MS40NjY2NjcgMjgzLjhDNDQxLjQ2NjY2NyAyNzUuMDkyMzExIDQzNC40MDc2ODkgMjY4LjAzMzMzMyA0MjUuNyAyNjguMDMzMzMzTDQ3LjMgMjY4LjAzMzMzM0MzOC41OTIzMTA1IDI2OC4wMzMzMzMgMzEuNTMzMzMzNSAyNzUuMDkyMzExIDMxLjUzMzMzMzUgMjgzLjhaIiBmaWxsPSIjMDA5QTYxIi8+PHBhdGggZD0iTTMxLjUzMzMzMzUgMTI2LjEzMzMzM0MzMS41MzMzMzM1IDEyMS45NTE3NTMgMzMuMTk0NDU5NSAxMTcuOTQxNDQgMzYuMTUxMjgzIDExNC45ODQ2MTZDMzkuMTA4MTA2NiAxMTEuOTI3NzkzIDQzLjExODQyIDExMC4zNjY2NjcgNDcuMyAxMTAuMzY2NjY3TDQyNS43IDExMC4zNjY2NjdDNDMyLjg4MTU4IDExMC4zNjY2NjcgNDQzLjg5MTg5MyAxMTEuOTI3NzkzIDQ0Ni44NDg3MTcgMTE0Ljk4NDYxNkM0NDkuODA1NTQxIDExNy45NTE3NTMgNDUxLjQ2NjY2NyAxMjEuOTUxNzUzIDQ1MS40NjY2NjcgMTI2LjEzMzMzM0w0NTEuNDY2NjY3IDIzNi41QzQ1MS40NjY2NjcgMjQ1LjIwNzY4OSA0NDQuNDA3Njg5IDI1Mi4yNjY2NjcgNDM1LjcgMjUyLjI2NjY2N0w0Ny4zIDI1Mi4yNjY2NjdDMzguNTkyMzEwNSAyNTIuMjY2NjY3IDMxLjUzMzMzMzUgMjQ1LjIwNzY4OSAzMS41MzMzMzM1IDIzNi41TDMxLjUzMzMzMzUgMTI2LjEzMzMzM1oiIGZpbGw9IiNGRkFBNDQiLz48L2c+PC9zdmc+"}, {"name": "我的探针", "url": "https://tz1.52wa.top/favicon.ico", "icon": "https://tz.52wa.top/favicon.ico"}]}, {"flag": "🇨🇳", "name": "中国", "sites": [{"name": "DeepSeek", "url": "https://www.deepseek.com/favicon.ico", "icon": "https://www.deepseek.com/favicon.ico"}, {"name": "抖音", "url": "https://lf3-static.bytednsdoc.com/obj/eden-cn/favicon.ico", "icon": "https://lf3-static.bytednsdoc.com/obj/eden-cn/favicon.ico"}, {"name": "哔哩哔哩", "url": "https://www.bilibili.com/favicon.ico", "icon": "https://www.bilibili.com/favicon.ico"}, {"name": "京东", "url": "https://www.jd.com/favicon.ico", "icon": "https://www.jd.com/favicon.ico"}, {"name": "腾讯QQ", "url": "https://mat1.gtimg.com/qqcdn/xw/favicon.ico", "icon": "https://mat1.gtimg.com/qqcdn/xw/favicon.ico"}, {"name": "微信", "url": "https://res.wx.qq.com/a/wx_fed/assets/res/NTI4MWU5.ico", "icon": "https://res.wx.qq.com/a/wx_fed/assets/res/NTI4MWU5.ico"}, {"name": "飞书", "url": "https://lf-package-cn.feishucdn.com/obj/feishu-static/lark/open/website/favicon.png", "icon": "https://lf-package-cn.feishucdn.com/obj/feishu-static/lark/open/website/favicon.png"}, {"name": "小红书", "url": "https://fe-static.xhscdn.com/favicon.ico", "icon": "https://fe-static.xhscdn.com/favicon.ico"}, {"name": "百度", "url": "https://www.baidu.com/favicon.ico", "icon": "https://www.baidu.com/favicon.ico"}, {"name": "新浪微博", "url": "https://tva1.sinaimg.cn/favicon.ico", "icon": "https://tva1.sinaimg.cn/favicon.ico"}, {"name": "淘宝", "url": "https://gw.alicdn.com/imgextra/i4/O1CN01qOI6vB1zaqrBKbyFr_!!6000000006731-73-tps-64-64.ico", "icon": "https://gw.alicdn.com/imgextra/i4/O1CN01qOI6vB1zaqrBKbyFr_!!6000000006731-73-tps-64-64.ico"}, {"name": "小米", "url": "https://www.mi.com/favicon.ico", "icon": "https://www.mi.com/favicon.ico"}]}, {"flag": "🇯🇵", "name": "日本", "sites": [{"name": "Sony", "url": "https://www.sony.jp/favicon.ico", "icon": "https://www.sony.jp/favicon.ico"}, {"name": "任天堂", "url": "https://www.nintendo.co.jp/favicon.ico", "icon": "https://www.nintendo.co.jp/favicon.ico"}, {"name": "Yahoo! JP", "url": "https://www.yahoo.co.jp/favicon.ico", "icon": "https://www.yahoo.co.jp/favicon.ico"}, {"name": "LINE", "url": "https://line.me/favicon.ico", "icon": "https://line.me/favicon.ico"}, {"name": "软银", "url": "https://www.softbank.jp/favicon.ico", "icon": "https://www.softbank.jp/favicon.ico"}, {"name": "PixTV", "url": "https://www.pixtv.ai/favicon.ico", "icon": "https://www.pixtv.ai/favicon.ico"}, {"name": "Rakuten", "url": "https://www.rakuten.co.jp/favicon.ico", "icon": "https://www.rakuten.co.jp/favicon.ico"}, {"name": "Crunchyroll", "url": "https://crunchyroll.com/cdn-cgi/trace", "icon": "https://www.crunchyroll.com/favicon.ico"}]}, {"flag": "🇺🇸", "name": "美国", "sites": [{"name": "Apple", "url": "https://www.apple.com/favicon.ico", "icon": "https://www.apple.com/favicon.ico"}, {"name": "Google", "url": "https://www.google.com/generate_204", "icon": "https://www.google.com/favicon.ico"}, {"name": "YouTube", "url": "https://www.youtube.com/generate_204", "icon": "https://www.youtube.com/favicon.ico"}, {"name": "GitHub", "url": "https://github.com/generate_204", "icon": "https://github.com/favicon.ico"}, {"name": "ChatGPT", "url": "https://chatgpt.com/cdn-cgi/trace", "icon": "https://chatgpt.com/favicon.ico"}, {"name": "Claude", "url": "https://api.anthropic.com/cdn-cgi/trace", "icon": "https://claude.ai/favicon.ico"}, {"name": "AI Studio", "url": "https://generativelanguage.googleapis.com/generate_204", "icon": "https://aistudio.google.com/favicon.ico"}, {"name": "Grok", "url": "https://grok.com/cdn-cgi/trace", "icon": "https://grok.com/favicon.ico"}, {"name": "Instagram", "url": "https://static.cdninstagram.com/rsrc.php/yb/r/hLRJ1GG_y0J.ico", "icon": "https://static.cdninstagram.com/rsrc.php/yb/r/hLRJ1GG_y0J.ico"}, {"name": "Facebook", "url": "https://static.xx.fbcdn.net/rsrc.php/yb/r/hLRJ1GG_y0J.ico", "icon": "https://static.xx.fbcdn.net/rsrc.php/yb/r/hLRJ1GG_y0J.ico"}, {"name": "WhatsApp", "url": "https://static.whatsapp.net/rsrc.php/y1/r/FJbTMJqMap7.svg", "icon": "https://static.whatsapp.net/rsrc.php/y1/r/FJbTMJqMap7.svg"}, {"name": "Discord", "url": "https://discord.com/cdn-cgi/trace", "icon": "https://discord.com/favicon.ico"}, {"name": "X", "url": "https://abs.twimg.com/favicons/twitter.3.ico", "icon": "https://abs.twimg.com/favicons/twitter.3.ico"}, {"name": "Reddit", "url": "https://www.reddit.com/favicon.ico", "icon": "https://www.reddit.com/favicon.ico"}, {"name": "Amazon", "url": "https://www.amazon.com/favicon.ico", "icon": "https://www.amazon.com/favicon.ico"}, {"name": "PayPal", "url": "https://www.paypalobjects.com/favicon.ico", "icon": "https://www.paypalobjects.com/favicon.ico"}, {"name": "Cloudflare", "url": "https://1.1.1.1/cdn-cgi/trace", "icon": "https://www.cloudflare.com/favicon.ico"}, {"name": "Bing", "url": "https://www.bing.com/favicon.ico", "icon": "https://www.bing.com/favicon.ico"}, {"name": "Steam", "url": "https://store.steampowered.com/favicon.ico", "icon": "https://store.steampowered.com/favicon.ico"}, {"name": "Xbox", "url": "https://www.xbox.com/favicon.ico", "icon": "https://www.xbox.com/favicon.ico"}, {"name": "Netflix", "url": "https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.ico", "icon": "https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.ico"}, {"name": "Disney+", "url": "https://www.disneyplus.com/favicon.ico", "icon": "https://www.disneyplus.com/favicon.ico"}, {"name": "Zoom", "url": "https://st1.zoom.us/favicon.ico", "icon": "https://st1.zoom.us/favicon.ico"}, {"name": "Twitch", "url": "https://static.twitchcdn.net/assets/favicon-32-e29e246c157142c94346.png", "icon": "https://static.twitchcdn.net/assets/favicon-32-e29e246c157142c94346.png"}]}, {"flag": "🌐", "name": "全球", "sites": [{"name": "TikTok", "url": "https://www.tiktok.com/favicon.ico", "icon": "https://www.tiktok.com/favicon.ico"}, {"name": "Spotify", "url": "https://open.spotify.com/favicon.ico", "icon": "https://open.spotify.com/favicon.ico"}, {"name": "npm", "url": "https://registry.npmjs.org/", "icon": "https://www.npmjs.com/favicon.ico"}, {"name": "jsDelivr", "url": "https://cdn.jsdelivr.net/favicon.ico", "icon": "https://cdn.jsdelivr.net/favicon.ico"}, {"name": "PixPix", "url": "https://www.pixpix.com/favicon.ico", "icon": "https://www.pixpix.com/favicon.ico"}, {"name": "DeepL", "url": "https://deepl.com/cdn-cgi/trace", "icon": "https://www.deepl.com/favicon.ico"}, {"name": "BBC", "url": "https://www.bbc.com/favicon.ico", "icon": "https://www.bbc.com/favicon.ico"}, {"name": "Noon", "url": "https://www.noon.com/favicon.ico", "icon": "https://www.noon.com/favicon.ico"}, {"name": "Shopee", "url": "https://shopee.sg/favicon.ico", "icon": "https://shopee.sg/favicon.ico"}, {"name": "Booking", "url": "https://cf.bstatic.com/favicon.ico", "icon": "https://cf.bstatic.com/favicon.ico"}, {"name": "Wikipedia", "url": "https://www.wikipedia.org/static/favicon/wikipedia.ico", "icon": "https://www.wikipedia.org/static/favicon/wikipedia.ico"}, {"name": "Naver", "url": "https://www.naver.com/favicon.ico", "icon": "https://www.naver.com/favicon.ico"}, {"name": "Mistral AI", "url": "https://mistral.ai/cdn-cgi/trace", "icon": "https://mistral.ai/favicon.ico"}, {"name": "Takealot", "url": "https://static.takealot.com/favicon.ico", "icon": "https://static.takealot.com/favicon.ico"}, {"name": "Yandex", "url": "https://yastatic.net/favicon.ico", "icon": "https://yastatic.net/favicon.ico"}, {"name": "MercadoLibre", "url": "https://http2.mlstatic.com/ui/navigation/5.18.1/mercadolibre/favicon.ico", "icon": "https://http2.mlstatic.com/ui/navigation/5.18.1/mercadolibre/favicon.ico"}]}];
+var ROUNDS = 8, POOL = 9, TIMEOUT = 2500;
+var state = {};
+var running = false, busyGroup = {};
+function hostOf(u){ try { return new URL(u).hostname; } catch(e){ return ""; } }
+function dotColor(ms){ if(ms===null||ms===undefined) return "#e5e7eb"; if(ms<0) return "#d1d5db"; if(ms<100) return "#1b8a2d"; if(ms<400) return "#6fcf7c"; return "#f0c040"; }
+function msColor(ms){ if(ms===null) return "#e17055"; if(ms<100) return "#1b8a2d"; if(ms<400) return "#6fcf7c"; return "#f0c040"; }
+function median(a){ if(!a.length) return null; var s=a.slice().sort(function(x,y){return x-y;}); return s[Math.floor(s.length/2)]; }
 function render(){
-  document.getElementById('groups').innerHTML=GROUPS.map(function(g,gi){
-    var cards=g.sites.map(function(s,si){
-      var id=gi+"-"+si, st=state[id]||{dots:[],ms:null,done:false};
-      var dots=""; for(var k=0;k<8;k++){ var d=st.dots[k]; dots+='<span style="color:'+(d===undefined?"#e5e7eb":colorFor(d))+'">●</span>'; }
-      var txt=!s[1]?"—":(st.done?(st.ms===null?"超时":st.ms+"ms"):"···");
-      var cls=st.ms===null&&st.done?"color:#9ca3af":"color:"+colorFor(st.ms);
-      var ic=s[3]||((s[2]&&(s[2].indexOf("http")===0||s[2].indexOf("data:")===0))?s[2]:null);
-      var icon=ic?'<img class="ico" alt="" loading="lazy" src="'+ic+'" onerror="this.onerror=null;this.src=\'https://www.google.com/s2/favicons?domain='+s[1]+'&sz=64\'">':(s[1]?'<img class="ico" alt="" loading="lazy" src="https://www.google.com/s2/favicons?domain='+s[1]+'&sz=64">':'<span class="ico ico-letter" style="background:'+COLORS[(gi*3+si)%COLORS.length]+'">'+s[0].charAt(0)+'</span>');
-      return '<div class="card"><div class="top">'+icon+'<div class="name">'+s[0]+'</div><div class="ms" id="ms-'+id+'" style="'+cls+'">'+txt+'</div></div><div class="dots" id="dots-'+id+'">'+dots+'</div></div>';
-    }).join('');
-    return '<section><div class="g-head"><div class="g-title">'+g.flag+" "+g.name+'<span class="g-stat" id="stat-'+gi+'"></span></div><button class="g-btn" onclick="testGroup('+gi+',this)"><span class="spin">'+SVG+'</span>刷新</button></div><div class="grid">'+cards+'</div></section>';
-  }).join('');
-}
-function probe(url){
-  return new Promise(function(res){
-    var t0=performance.now(), ctl=new AbortController(), to=setTimeout(function(){ctl.abort()},5000);
-    fetch(url+(url.indexOf("?")>=0?"&":"?")+"_="+Date.now(),{mode:"no-cors",signal:ctl.signal,cache:"no-store"})
-      .then(function(){clearTimeout(to);res(Math.round(performance.now()-t0))})
-      .catch(function(){clearTimeout(to);res(null)});
-  });
-}
-function median(a){ if(!a.length) return null; var b=a.slice().sort(function(x,y){return x-y}); return b[Math.floor(b.length/2)]; }
-async function testSite(gi,si){
-  var s=GROUPS[gi].sites[si]; if(!s[1]) return;
-  var id=gi+"-"+si, vals=[];
-  state[id]={dots:[],ms:null,done:false};
-  var url="https://"+s[1]+((s[2]&&s[2].charAt(0)==="/")?s[2]:"/favicon.ico");
-  for(var r=0;r<4;r++){
-    var v=await probe(url); if(v!==null) vals.push(v);
-    state[id].dots.push(v,v); state[id].ms=median(vals); updateCard(gi,si);
-  }
-  state[id].done=true; state[id].ms=median(vals); updateCard(gi,si); updateStats(gi);
+  var html = GROUPS.map(function(g,gi){
+    var cards = g.sites.map(function(s,si){
+      var id = gi+"-"+si;
+      var icon = '<img class="ico" alt="" loading="lazy" src="'+s.icon+'" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain='+hostOf(s.url)+'&sz=64'">';
+      var dots = ""; for(var k=0;k<ROUNDS;k++) dots += '<span data-d="'+k+'">●</span>';
+      return '<div class="card"><div class="top">'+icon+'<div class="name">'+s.name+'</div><div class="ms" id="ms-'+id+'">--</div></div><div class="dots" id="dots-'+id+'">'+dots+'</div></div>';
+    }).join("");
+    return '<div class="ghead"><span class="flag">'+g.flag+'</span><h2>'+g.name+'</h2><span class="stat" id="stat-'+gi+'">准备测试…</span><button class="btn" id="gbtn-'+gi+'" onclick="testGroup('+gi+',this)"><svg class="spin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>刷新</button></div><div class="grid">'+cards+'</div>';
+  }).join("");
+  document.getElementById('groups').innerHTML = html;
 }
 function updateCard(gi,si){
-  var s=GROUPS[gi].sites[si], st=state[gi+"-"+si]; if(!st) return;
-  var dEl=document.getElementById("dots-"+gi+"-"+si), mEl=document.getElementById("ms-"+gi+"-"+si);
-  if(!dEl||!mEl) return;
-  var dots=""; for(var k=0;k<8;k++){ var d=st.dots[k]; dots+='<span style="color:'+(d===undefined?"#e5e7eb":colorFor(d))+'">●</span>'; }
-  dEl.innerHTML=dots;
-  mEl.textContent=!s[1]?"—":(st.done?(st.ms===null?"超时":st.ms+"ms"):"···");
-  mEl.style.color=(st.ms===null&&st.done)?"#9ca3af":colorFor(st.ms);
+  var st = state[gi+"-"+si]; if(!st) return;
+  var dEl = document.getElementById("dots-"+gi+"-"+si), mEl = document.getElementById("ms-"+gi+"-"+si);
+  if(dEl){ for(var k=0;k<ROUNDS;k++){ var d = st.dots[k]; dEl.children[k].style.color = dotColor(d===undefined?null:d); } }
+  if(mEl){
+    var med = median(st.hist);
+    if(med !== null){ mEl.textContent = Math.min(med,999)+"ms"; mEl.style.color = msColor(med); }
+    else if(st.dots.length && st.dots[st.dots.length-1] < 0){ mEl.textContent = "超时"; mEl.style.color = "#e17055"; }
+  }
 }
-function updateStats(gi){
-  var g=GROUPS[gi];
-  var doneN=0,ok=0,sum=0,cnt=0;
-  g.sites.forEach(function(s,si){
-    if(!s[1]){ doneN++; return; }
-    var st=state[gi+"-"+si];
-    if(st&&st.done){ doneN++; if(st.ms!==null){ok++;sum+=st.ms;cnt++;} }
+function updateSummary(gi){
+  var g = GROUPS[gi], reach = 0, meds = [];
+  g.sites.forEach(function(s,si){ var st = state[gi+"-"+si]; if(st){ var m = median(st.hist); if(m !== null){ reach++; meds.push(m); } } });
+  var el = document.getElementById('stat-'+gi); if(!el) return;
+  if(meds.length){ var avg = Math.round(meds.reduce(function(a,b){return a+b;},0)/meds.length); el.innerHTML = "可达 <b>"+reach+"/"+g.sites.length+"</b> · 平均 <b>"+Math.min(avg,999)+"ms</b>"; }
+  else { el.innerHTML = "可达 <b>0/"+g.sites.length+"</b>"; }
+}
+function singlePing(url){
+  var start = performance.now();
+  return fetch(url, {mode:'no-cors', cache:'no-store', signal: AbortSignal.timeout(TIMEOUT)})
+    .then(function(){ return Math.round(performance.now()-start); })
+    .catch(function(){ return -1; });
+}
+async function probeSite(gi,si){
+  var s = GROUPS[gi].sites[si], id = gi+"-"+si;
+  state[id] = {hist:[], dots:[]};
+  updateCard(gi,si); updateSummary(gi);
+  await singlePing(s.url);
+  for(var round=0; round<ROUNDS; round++){
+    var rs = performance.now();
+    var ms = await singlePing(s.url);
+    state[id].dots[round] = ms;
+    if(ms >= 0) state[id].hist.push(ms);
+    updateCard(gi,si); updateSummary(gi);
+    if(round < ROUNDS-1){
+      var wait = Math.max(0, 90-(performance.now()-rs)) + Math.random()*140;
+      await new Promise(function(r){ setTimeout(r, wait); });
+    }
+  }
+}
+async function runPool(items, worker){
+  var idx = 0;
+  async function lane(){ while(idx < items.length){ var c = items[idx++]; await worker(c[0], c[1]); } }
+  var lanes = []; for(var i=0;i<Math.min(POOL, items.length);i++) lanes.push(lane());
+  await Promise.all(lanes);
+}
+async function testAll(){
+  if(running) return; running = true;
+  var b = document.getElementById('retest'), lbl = document.getElementById('retestLabel');
+  b.classList.add("testing"); b.disabled = true; lbl.textContent = "测试中…";
+  state = {}; render();
+  var items = [];
+  GROUPS.forEach(function(g,gi){ g.sites.forEach(function(s,si){ items.push([gi,si]); }); });
+  await runPool(items, probeSite);
+  b.classList.remove("testing"); b.disabled = false; lbl.textContent = "重新测试";
+  running = false;
+}
+async function testGroup(gi, btn){
+  if(running || busyGroup[gi]) return; busyGroup[gi] = true;
+  if(btn){ btn.classList.add("testing"); btn.disabled = true; }
+  GROUPS[gi].sites.forEach(function(s,si){ delete state[gi+"-"+si];
+    var mEl = document.getElementById("ms-"+gi+"-"+si); if(mEl){ mEl.textContent="--"; mEl.style.color="#9ca3af"; }
+    var dEl = document.getElementById("dots-"+gi+"-"+si); if(dEl){ for(var k=0;k<ROUNDS;k++) dEl.children[k].style.color="#e5e7eb"; }
   });
-  var el=document.getElementById('stat-'+gi); if(!el) return;
-  el.textContent="可达 "+ok+"/"+g.sites.length+(cnt?" · 平均 "+Math.round(sum/cnt)+"ms":"");
+  var items = GROUPS[gi].sites.map(function(s,si){ return [gi,si]; });
+  await runPool(items, probeSite);
+  if(btn){ btn.classList.remove("testing"); btn.disabled = false; }
+  busyGroup[gi] = false;
 }
-async function testGroup(gi,btn){ var _el=document.getElementById("stat-"+gi); if(_el) _el.textContent="可达 0/"+GROUPS[gi].sites.length; if(btn){btn.classList.add("testing");} await Promise.all(GROUPS[gi].sites.map(function(_,si){ return testSite(gi,si); })); if(btn){btn.classList.remove("testing");} }
-async function testAll(){ var b=document.getElementById('retest'); b.classList.add("testing"); b.disabled=true; for(var gi=0; gi<GROUPS.length; gi++){ await testGroup(gi); } b.classList.remove("testing"); b.disabled=false; }
-render(); testAll();
+render();
+testAll();
 </script>
 </body>
 </html>
