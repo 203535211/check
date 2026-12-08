@@ -71,6 +71,7 @@ var ROUNDS = 8, POOL = 9, TIMEOUT = 2500;
 var state = {};
 var running = false, busyGroup = {};
 function hostOf(u){ try { return new URL(u).hostname; } catch(e){ return ""; } }
+function imgFallback(el){ el.onerror=null; el.src="https://www.google.com/s2/favicons?domain="+el.getAttribute("data-d")+"&sz=64"; }
 function dotColor(ms){ if(ms===null||ms===undefined) return "#e5e7eb"; if(ms<0) return "#d1d5db"; if(ms<100) return "#1b8a2d"; if(ms<400) return "#6fcf7c"; return "#f0c040"; }
 function msColor(ms){ if(ms===null) return "#e17055"; if(ms<100) return "#1b8a2d"; if(ms<400) return "#6fcf7c"; return "#f0c040"; }
 function median(a){ if(!a.length) return null; var s=a.slice().sort(function(x,y){return x-y;}); return s[Math.floor(s.length/2)]; }
@@ -78,7 +79,7 @@ function render(){
   var html = GROUPS.map(function(g,gi){
     var cards = g.sites.map(function(s,si){
       var id = gi+"-"+si;
-      var icon = '<img class="ico" alt="" loading="lazy" src="'+s.icon+'" onerror="this.onerror=null;this.src='https://www.google.com/s2/favicons?domain='+hostOf(s.url)+'&sz=64'">';
+      var icon = '<img class="ico" alt="" loading="lazy" data-d="'+hostOf(s.url)+'" src="'+s.icon+'" onerror="imgFallback(this)">';
       var dots = ""; for(var k=0;k<ROUNDS;k++) dots += '<span data-d="'+k+'">●</span>';
       return '<div class="card"><div class="top">'+icon+'<div class="name">'+s.name+'</div><div class="ms" id="ms-'+id+'">--</div></div><div class="dots" id="dots-'+id+'">'+dots+'</div></div>';
     }).join("");
